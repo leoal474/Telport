@@ -1,0 +1,23 @@
+-- Otomatik ışınlanma durumunu kontrol eden değişken
+_G.AutoTeleport = true
+
+-- Hedef koordinatlar (Görseldeki değerler)
+local targetX = -158.39
+local targetY = 997.81
+local targetZ = 10099.77
+
+-- Işınlanma fonksiyonu
+local function teleport()
+    local player = game:GetService("Players").LocalPlayer
+    if player and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        player.Character.HumanoidRootPart.CFrame = CFrame.new(targetX, targetY, targetZ)
+    end
+end
+
+-- Işınlanma döngüsü
+task.spawn(function()
+    while _G.AutoTeleport do
+        teleport()
+        task.wait(0.5) -- Her yarım saniyede bir koordinata geri ışınlar (İsteğe göre değiştirebilirsin)
+    end
+end)
