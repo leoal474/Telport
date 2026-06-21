@@ -18,6 +18,7 @@ end
 task.spawn(function()
     while _G.AutoTeleport do
         teleport()
-        task.wait(0.5) -- Her yarım saniyede bir koordinata geri ışınlar (İsteğe göre değiştirebilirsin)
+        task.wait(0.5)
     end
 end)
+
